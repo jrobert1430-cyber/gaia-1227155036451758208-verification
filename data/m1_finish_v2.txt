@@ -1,0 +1,111 @@
+================================================================================
+PART 1: ZTF ALIAS / INTRA-NIGHT / SMOOTH-DETRENDED GLS CHECKS
+================================================================================
+
+--- zg (N=551) ---
+  Multi-obs nights: 78, median intra-night std=0.0101 mag (median night span=0.77 hr, max=23.15 hr)
+  Airmass corr: raw r=-0.0023 (p=9.56e-01); 25d-detrended r=-0.0432 (p=3.11e-01)
+  25d-detrended std=0.0283 mag (trend std=0.1033 mag), median magerr=0.0110
+  Window function top peak (f>0.01): f=1.002730 d^-1 (P=0.997277 d), W^2=0.7652
+  25d-detrended GLS top 5 peaks (P=0.2..40d):
+    #1: P=1.005138 d (f=0.994888 d^-1), P_GLS=0.0943, FAP=1.076e-07, amp=0.0124
+    #2: P=0.333591 d (f=2.997679 d^-1), P_GLS=0.0758, FAP=2.418e-05, amp=0.0107
+    #3: P=0.501266 d (f=1.994949 d^-1), P_GLS=0.0701, FAP=1.253e-04, amp=0.0103
+    #4: P=0.498285 d (f=2.006885 d^-1), P_GLS=0.0647, FAP=5.890e-04, amp=0.0104
+    #5: P=0.992200 d (f=1.007862 d^-1), P_GLS=0.0634, FAP=8.496e-04, amp=0.0102
+    [Gaia DR4 ~5.6223d]: peak P=5.629336 d, P_GLS=0.0242, FAP_global=1.000e+00, amp=0.0064
+    [TESS ~4.95d]: peak P=5.153992 d, P_GLS=0.0254, FAP_global=1.000e+00, amp=0.0063
+  Long-period GLS (50..3000 d):
+    #1: P=3000.00 d, P_GLS=0.6073, FAP=0.000e+00, amp=0.1180
+    #2: P=415.10 d, P_GLS=0.3584, FAP=0.000e+00, amp=0.0958
+    #3: P=325.07 d, P_GLS=0.2587, FAP=0.000e+00, amp=0.0827
+    [Check 650-1000d]: P=691.88 d, P_GLS=0.1244, FAP=4.763e-14, amp=0.0736
+
+--- zr (N=753) ---
+  Multi-obs nights: 139, median intra-night std=0.0097 mag (median night span=0.23 hr, max=23.64 hr)
+  Airmass corr: raw r=-0.1722 (p=2.01e-06); 25d-detrended r=+0.0170 (p=6.42e-01)
+  25d-detrended std=0.0217 mag (trend std=0.0849 mag), median magerr=0.0130
+  Window function top peak (f>0.01): f=2.002746 d^-1 (P=0.499314 d), W^2=0.7791
+  25d-detrended GLS top 5 peaks (P=0.2..40d):
+    #1: P=1.005210 d (f=0.994817 d^-1), P_GLS=0.0651, FAP=5.994e-07, amp=0.0081
+    #2: P=0.480671 d (f=2.080425 d^-1), P_GLS=0.0602, FAP=4.181e-06, amp=0.0072
+    #3: P=12.866639 d (f=0.077720 d^-1), P_GLS=0.0578, FAP=1.050e-05, amp=0.0072
+    #4: P=0.992213 d (f=1.007848 d^-1), P_GLS=0.0535, FAP=5.503e-05, amp=0.0073
+    #5: P=0.927906 d (f=1.077695 d^-1), P_GLS=0.0489, FAP=3.292e-04, amp=0.0066
+    [Gaia DR4 ~5.6223d]: peak P=5.540767 d, P_GLS=0.0144, FAP_global=1.000e+00, amp=0.0035
+    [TESS ~4.95d]: peak P=4.916051 d, P_GLS=0.0165, FAP_global=1.000e+00, amp=0.0039
+  Long-period GLS (50..3000 d):
+    #1: P=3000.00 d, P_GLS=0.4711, FAP=0.000e+00, amp=0.0869
+    #2: P=726.84 d, P_GLS=0.3689, FAP=0.000e+00, amp=0.0880
+    #3: P=190.55 d, P_GLS=0.1808, FAP=0.000e+00, amp=0.0517
+    [Check 650-1000d]: P=726.84 d, P_GLS=0.3689, FAP=0.000e+00, amp=0.0880
+
+--- Combined zg + zr/0.78 (25d-detrended, N=1304) ---
+  #1: P=1.005146 d (f=0.994880 d^-1), P_GLS=0.0830, FAP=0.000e+00, amp=0.0115
+  #2: P=0.333594 d (f=2.997654 d^-1), P_GLS=0.0598, FAP=2.867e-13, amp=0.0096
+  #3: P=0.992208 d (f=1.007854 d^-1), P_GLS=0.0595, FAP=3.447e-13, amp=0.0099
+  #4: P=0.500600 d (f=1.997602 d^-1), P_GLS=0.0569, FAP=2.082e-12, amp=0.0095
+  #5: P=12.868610 d (f=0.077708 d^-1), P_GLS=0.0458, FAP=3.813e-09, amp=0.0083
+  [Gaia DR4 ~5.6223d]: peak P=5.631726 d, P_GLS=0.0146, FAP=9.282e-01, amp=0.0048
+  [TESS ~4.95d]: peak P=4.850114 d, P_GLS=0.0101, FAP=1.000e+00, amp=0.0039
+
+================================================================================
+PART 2: GAIA DR3 & DR4 ASTROMETRY & 3D GALACTIC (U, V, W)
+================================================================================
+
+--- Gaia DR3 (epoch 2016.0) ---
+  RA=214.14844456 deg, Dec=13.99301740 deg (l=3.711449, b=66.192505)
+  plx=9.477586+/-0.015553 mas => d=105.512+/-0.173 pc
+  pmra=+36.07882+/-0.01619, pmdec=-27.68265+/-0.01334 mas/yr
+  RV=-0.0088+/-1.5664 km/s (N_tr=16, RUWE=0.9925)
+  XYZ (+X toward GC): X=+42.502, Y=+2.757, Z=+96.534 pc
+  Heliocentric (U>0 toward Galactic Center):
+    U = +20.779 +/- 0.633 km/s  (anti-center -U = -20.779 km/s)
+    V = +1.079 +/- 0.042 km/s
+    W = -9.189 +/- 1.434 km/s
+    |v_hel| = 22.746 km/s
+  LSR [Schonrich+10 (11.10, 12.24, 7.25)]: U_LSR=+31.879, V_LSR=+13.319, W_LSR=-1.939, |v_LSR|=34.604 km/s
+
+--- Gaia DR4 (raw) (epoch 2017.5) ---
+  RA=214.14846006 deg, Dec=13.99300585 deg (l=3.711449, b=66.192486)
+  plx=9.446239+/-0.009775 mas => d=105.862+/-0.110 pc
+  pmra=+36.10538+/-0.00566, pmdec=-27.70760+/-0.00523 mas/yr
+  RV=+0.4857+/-0.7836 km/s (N_tr=28, RUWE=0.9810)
+  XYZ (+X toward GC): X=+42.643, Y=+2.766, Z=+96.854 pc
+  Heliocentric (U>0 toward Galactic Center):
+    U = +21.064 +/- 0.317 km/s  (anti-center -U = -21.064 km/s)
+    V = +1.095 +/- 0.021 km/s
+    W = -8.774 +/- 0.718 km/s
+    |v_hel| = 22.845 km/s
+  LSR [Schonrich+10 (11.10, 12.24, 7.25)]: U_LSR=+32.164, V_LSR=+13.335, W_LSR=-1.524, |v_LSR|=34.852 km/s
+
+--- Gaia DR4 (tentative_parallax_bias applied) (epoch 2017.5) ---
+  RA=214.14846006 deg, Dec=13.99300585 deg (l=3.711449, b=66.192486)
+  plx=9.511277+/-0.009775 mas => d=105.138+/-0.108 pc
+  pmra=+36.10538+/-0.00566, pmdec=-27.70760+/-0.00523 mas/yr
+  RV=+0.4857+/-0.7836 km/s (N_tr=28, RUWE=0.9810)
+  XYZ (+X toward GC): X=+42.352, Y=+2.747, Z=+96.192 pc
+  Heliocentric (U>0 toward Galactic Center):
+    U = +20.921 +/- 0.317 km/s  (anti-center -U = -20.921 km/s)
+    V = +1.087 +/- 0.021 km/s
+    W = -8.711 +/- 0.718 km/s
+    |v_hel| = 22.688 km/s
+  LSR [Schonrich+10 (11.10, 12.24, 7.25)]: U_LSR=+32.021, V_LSR=+13.327, W_LSR=-1.461, |v_LSR|=34.715 km/s
+
+--- BANYAN Sigma Young Moving Groups Comparison (Gaia DR4) ---
+  Ursa Major (UMA)       (~414 Myr  ): (+15.0, +2.8, -8.5) | dv= 6.31 km/s, chi2(3dof)=  8.19
+  Coma Ber (CBER)        (~560 Myr  ): ( -2.2, -5.5, -0.8) | dv=25.46 km/s, chi2(3dof)=272.60
+  Corona Australis       (~4-5 Myr  ): ( -4.5,-17.3, -9.4) | dv=31.50 km/s, chi2(3dof)=244.05
+  Upper Sco (USCO)       (~10 Myr   ): ( -6.2,-16.6, -7.2) | dv=32.54 km/s, chi2(3dof)=192.03
+  UCL                    (~16 Myr   ): ( -4.6,-19.8, -5.7) | dv=33.24 km/s, chi2(3dof)=139.31
+  Octans (OCT)           (~35 Myr   ): (-13.7, -4.8,-10.9) | dv=35.32 km/s, chi2(3dof)=416.08
+  Beta Pic (BPMG)        (~24 Myr   ): (-10.9,-16.0, -9.0) | dv=36.25 km/s, chi2(3dof)=363.32
+  LCC                    (~15 Myr   ): ( -7.8,-20.8, -6.2) | dv=36.32 km/s, chi2(3dof)=169.95
+
+--- Galactic Population Kinematics (Bensby et al. 2014 LSR ellipsoids) ---
+  Thin Disk : chi2=2.861, weighted_prob_density=1.153e-06
+  Thick Disk: chi2=2.670, weighted_prob_density=1.687e-08
+  Halo      : chi2=6.762, weighted_prob_density=2.499e-12
+  TD/D ratio = 0.0146, Toomre sqrt(U_LSR^2+W_LSR^2) = 32.20 km/s, V_LSR = +13.33 km/s
+
+Done in 8.79 s.

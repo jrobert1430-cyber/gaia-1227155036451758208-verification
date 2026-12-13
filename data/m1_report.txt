@@ -1,0 +1,107 @@
+================================================================================
+PART 1: PALOMAR ZTF LIGHT CURVE ANALYSIS
+================================================================================
+
+--- Band zg ---
+Total raw rows: 602
+catflags distribution: {0: 551, 32768: 51}
+  oid=1575106300001602 (fields=[1575]): N_raw=27, N_clean(cf=0)=22, med_sep=0.217" (max 0.406"), med_mag=14.7768
+  oid=529115300003248 (fields=[529]): N_raw=575, N_clean(cf=0)=529, med_sep=0.248" (max 0.619"), med_mag=14.7550
+  Raw MJD range: 58202.3561 .. 60900.1922 (2018-03-25 to 2025-08-13), span = 2697.84 d (7.39 yr)
+  Clean MJD range: 58202.3561 .. 60900.1922 (2018-03-25 to 2025-08-13), span = 2697.84 d (7.39 yr)
+  Stats (clean N=551): mean=14.7328, wmean=14.7328, median=14.7554
+  Scatter: std=0.1108, sig_MAD=0.1371, IQR=0.2006, P5-P95=0.3284 (14.5602..14.8886), P1-P99=0.3931, min-max=0.5069 (14.4428..14.9497)
+  Errors: med_err=0.0110, rms_err=0.0112, excess_rms=0.1103, chi2_red=100.11
+  Asymmetry: skew=-0.212, Cody_M=-0.293 (>3sig_MAD faint/bright=0/0; >0.1mag faint/bright=96/165)
+  By calendar year (clean):
+    2018: N= 28, med=14.7131 (dmed=-0.0423), wmean=14.7296, sig_MAD=0.0414, sem=0.0078, min..max=14.6748..14.8202
+    2019: N= 46, med=14.8118 (dmed=+0.0564), wmean=14.8205, sig_MAD=0.0580, sem=0.0086, min..max=14.6961..14.9475
+    2020: N= 66, med=14.8079 (dmed=+0.0525), wmean=14.8106, sig_MAD=0.0699, sem=0.0086, min..max=14.6824..14.9497
+    2021: N=120, med=14.8520 (dmed=+0.0965), wmean=14.8222, sig_MAD=0.0498, sem=0.0045, min..max=14.6068..14.9168
+    2022: N= 90, med=14.7781 (dmed=+0.0227), wmean=14.7590, sig_MAD=0.0515, sem=0.0054, min..max=14.5583..14.9032
+    2023: N= 74, med=14.6233 (dmed=-0.1321), wmean=14.6323, sig_MAD=0.0283, sem=0.0033, min..max=14.4661..14.7208
+    2024: N= 90, med=14.5906 (dmed=-0.1648), wmean=14.6221, sig_MAD=0.0485, sem=0.0051, min..max=14.4428..14.8147
+    2025: N= 37, med=14.5804 (dmed=-0.1750), wmean=14.6047, sig_MAD=0.0415, sem=0.0068, min..max=14.5167..14.7355
+  NEOWISE-R comparison epochs (clean):
+    2018 (MJD < 58484)                  : N= 28, med=14.7131+/-0.0098, wmean=14.7296+/-0.0078
+    2019-2021 (58484 <= MJD < 59580)    : N=232, med=14.8333+/-0.0055, wmean=14.8186+/-0.0044
+    2022-2023 (59580 <= MJD < 60310)    : N=164, med=14.6912+/-0.0115, wmean=14.7025+/-0.0069
+    2024+ (MJD >= 60310)                : N=127, med=14.5899+/-0.0052, wmean=14.6170+/-0.0072
+    -> Delta(2019-2021 minus 2024+): dmed=+0.2434+/-0.0076 mag, dwmean=+0.2017+/-0.0085 mag
+
+--- Band zr ---
+Total raw rows: 838
+catflags distribution: {0: 759, 32768: 79}
+  oid=1575206300003075 (fields=[1575]): N_raw=56, N_clean(cf=0)=46, med_sep=0.245" (max 0.541"), med_mag=13.3686
+  oid=529215300005110 (fields=[529]): N_raw=782, N_clean(cf=0)=713, med_sep=0.247" (max 0.570"), med_mag=13.3350
+  Raw MJD range: 58214.3462 .. 60900.2147 (2018-04-06 to 2025-08-13), span = 2685.87 d (7.35 yr)
+  Clean MJD range: 58214.3462 .. 60900.2147 (2018-04-06 to 2025-08-13), span = 2685.87 d (7.35 yr)
+  Stats (clean N=759): mean=13.3400, wmean=13.3405, median=13.3373
+  Scatter: std=0.1112, sig_MAD=0.1114, IQR=0.1512, P5-P95=0.2781 (13.2015..13.4796), P1-P99=0.3489, min-max=2.0533 (13.1186..15.1719)
+  Errors: med_err=0.0130, rms_err=0.0137, excess_rms=0.1103, chi2_red=72.33
+  Asymmetry: skew=+5.875, Cody_M=+0.128 (>3sig_MAD faint/bright=1/0; >0.1mag faint/bright=118/115)
+  By calendar year (clean):
+    2018: N= 46, med=13.3395 (dmed=+0.0022), wmean=13.3449, sig_MAD=0.0681, sem=0.0100, min..max=13.2564..13.4329
+    2019: N= 46, med=13.4041 (dmed=+0.0668), wmean=13.4069, sig_MAD=0.0270, sem=0.0040, min..max=13.3227..13.5058
+    2020: N=107, med=13.4334 (dmed=+0.0961), wmean=13.4273, sig_MAD=0.0834, sem=0.0081, min..max=13.2867..13.5540
+    2021: N=196, med=13.3941 (dmed=+0.0568), wmean=13.3703, sig_MAD=0.0908, sem=0.0065, min..max=13.1952..15.1719
+    2022: N=128, med=13.3516 (dmed=+0.0143), wmean=13.3499, sig_MAD=0.0445, sem=0.0039, min..max=13.1849..13.4439
+    2023: N=132, med=13.2547 (dmed=-0.0825), wmean=13.2599, sig_MAD=0.0224, sem=0.0020, min..max=13.2033..13.3378
+    2024: N= 85, med=13.2183 (dmed=-0.1190), wmean=13.2524, sig_MAD=0.0689, sem=0.0075, min..max=13.1186..13.4148
+    2025: N= 19, med=13.2337 (dmed=-0.1036), wmean=13.2440, sig_MAD=0.0637, sem=0.0146, min..max=13.1667..13.3300
+  NEOWISE-R comparison epochs (clean):
+    2018 (MJD < 58484)                  : N= 46, med=13.3395+/-0.0126, wmean=13.3449+/-0.0078
+    2019-2021 (58484 <= MJD < 59580)    : N=349, med=13.4082+/-0.0053, wmean=13.3923+/-0.0068
+    2022-2023 (59580 <= MJD < 60310)    : N=260, med=13.3009+/-0.0056, wmean=13.3052+/-0.0036
+    2024+ (MJD >= 60310)                : N=104, med=13.2218+/-0.0087, wmean=13.2508+/-0.0077
+    -> Delta(2019-2021 minus 2024+): dmed=+0.1864+/-0.0102 mag, dwmean=+0.1415+/-0.0103 mag
+
+--- Band zi ---
+Total raw rows: 177
+catflags distribution: {0: 160, 32768: 17}
+  oid=529315300007081 (fields=[529]): N_raw=177, N_clean(cf=0)=160, med_sep=0.222" (max 0.455"), med_mag=12.7319
+  Raw MJD range: 58214.3921 .. 60500.2330 (2018-04-06 to 2024-07-09), span = 2285.84 d (6.26 yr)
+  Clean MJD range: 58232.3338 .. 60500.2330 (2018-04-24 to 2024-07-09), span = 2267.90 d (6.21 yr)
+  Stats (clean N=160): mean=12.7188, wmean=12.7200, median=12.7319
+  Scatter: std=0.0701, sig_MAD=0.0764, IQR=0.1022, P5-P95=0.2354 (12.5740..12.8094), P1-P99=0.2769, min-max=0.3001 (12.5323..12.8324)
+  Errors: med_err=0.0157, rms_err=0.0158, excess_rms=0.0683, chi2_red=19.58
+  Asymmetry: skew=-0.598, Cody_M=-0.494 (>3sig_MAD faint/bright=0/0; >0.1mag faint/bright=2/20)
+  By calendar year (clean):
+    2018: N=  9, med=12.6780 (dmed=-0.0540), wmean=12.6722, sig_MAD=0.0055, sem=0.0018, min..max=12.6281..12.7076
+    2019: N= 19, med=12.7677 (dmed=+0.0358), wmean=12.7682, sig_MAD=0.0142, sem=0.0033, min..max=12.7327..12.8152
+    2020: N= 24, med=12.7557 (dmed=+0.0237), wmean=12.7537, sig_MAD=0.0560, sem=0.0114, min..max=12.6762..12.8324
+    2021: N= 36, med=12.7875 (dmed=+0.0556), wmean=12.7766, sig_MAD=0.0313, sem=0.0052, min..max=12.6700..12.8321
+    2022: N= 28, med=12.7367 (dmed=+0.0048), wmean=12.7214, sig_MAD=0.0235, sem=0.0044, min..max=12.6029..12.7751
+    2023: N= 27, med=12.6707 (dmed=-0.0612), wmean=12.6660, sig_MAD=0.0169, sem=0.0032, min..max=12.6190..12.6974
+    2024: N= 17, med=12.5743 (dmed=-0.1577), wmean=12.5992, sig_MAD=0.0405, sem=0.0098, min..max=12.5323..12.7785
+  NEOWISE-R comparison epochs (clean):
+    2018 (MJD < 58484)                  : N=  9, med=12.6780+/-0.0023, wmean=12.6722+/-0.0071
+    2019-2021 (58484 <= MJD < 59580)    : N= 79, med=12.7730+/-0.0055, wmean=12.7677+/-0.0044
+    2022-2023 (59580 <= MJD < 60310)    : N= 55, med=12.6832+/-0.0105, wmean=12.6944+/-0.0062
+    2024+ (MJD >= 60310)                : N= 17, med=12.5743+/-0.0123, wmean=12.5992+/-0.0148
+    -> Delta(2019-2021 minus 2024+): dmed=+0.1987+/-0.0135 mag, dwmean=+0.1684+/-0.0154 mag
+
+================================================================================
+SAME-NIGHT dg vs dr COLOR SLOPE ANALYSIS
+================================================================================
+
+Pairing window <= 1.0 hr: N_pairs = 156 (median |dt| = 0.598 hr)
+  g-r median = 1.4024, std(g-r) = 0.0332, std(dg) = 0.1125, std(dr) = 0.0909
+  Pearson r(dg, dr) = +0.9689 (p = 2.408e-95), Spearman rho = +0.9682 (p = 1.375e-94)
+  Pearson r(dg, d(g-r)) = +0.7358 (p = 7.415e-28)
+  OLS dr/dg       = +0.7829 +/- 0.0161 (boot +/-0.0151)
+  OLS inv 1/(dg/dr)= +0.8339
+  ODR/York dr/dg  = +0.7992 +/- 0.0157 (chi2/dof = 298.9/154 = 1.94)
+  OLS d(g-r)/dg   = +0.2171 +/- 0.0161
+  ODR d(g-r)/dg   = +0.2008 +/- 0.0157
+
+Pairing window <= 2.0 hr: N_pairs = 312 (median |dt| = 1.000 hr)
+  g-r median = 1.4026, std(g-r) = 0.0344, std(dg) = 0.1149, std(dr) = 0.0915
+  Pearson r(dg, dr) = +0.9698 (p = 6.486e-192), Spearman rho = +0.9674 (p = 6.304e-187)
+  Pearson r(dg, d(g-r)) = +0.7606 (p = 4.152e-60)
+  OLS dr/dg       = +0.7723 +/- 0.0110 (boot +/-0.0107)
+  OLS inv 1/(dg/dr)= +0.8212
+  ODR/York dr/dg  = +0.7882 +/- 0.0108 (chi2/dof = 609.7/310 = 1.97)
+  OLS d(g-r)/dg   = +0.2277 +/- 0.0110
+  ODR d(g-r)/dg   = +0.2118 +/- 0.0108
+  [1%-99% trimmed N=300] r(dg,dr)=+0.9685 (p=4.889e-182), ODR dr/dg=+0.7847, ODR d(g-r)/dg=+0.2153

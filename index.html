@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Gaia DR4 1227155036451758208 — Independent Multi-Wavelength Verification</title>
+  <meta name="description" content="Independent multi-wavelength verification and characterization of Gaia DR3/DR4 1227155036451758208 (WISE J141635.61+135935.0, TIC 310417927), crediting prior art by @chiefofautism.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-canvas: #070a12;
+      --bg-surface: #0e1422;
+      --bg-elevated: #141c2f;
+      --bg-callout: rgba(245, 166, 35, 0.08);
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(148, 163, 184, 0.34);
+      --text-primary: #e6edf7;
+      --text-secondary: #9fb0ca;
+      --text-muted: #7687a3;
+      --accent-amber: #f5a623;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --scrollbar-track: #0b101b;
+      --scrollbar-thumb: #334155;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-cyan);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(56, 189, 248, 0.09), transparent 60%),
+        radial-gradient(900px 500px at 15% 0%, rgba(245, 166, 35, 0.08), transparent 55%),
+        var(--bg-canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-cyan);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: #7dd3fc;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(1160px, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    /* Sticky Top Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 10, 18, 0.86);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-block: 0.8rem;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent-amber);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 0.4rem 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding-block: 0.25rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: 3rem 2.25rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 65ch;
+    }
+
+    .coord-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .prior-art-banner {
+      background: var(--bg-callout);
+      border: 1px solid rgba(245, 166, 35, 0.35);
+      border-left: 4px solid var(--accent-amber);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      font-size: 0.94rem;
+    }
+
+    .prior-art-banner strong {
+      color: var(--accent-amber);
+    }
+
+    .prior-art-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      margin-top: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .hero-figure {
+      margin: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+
+    .hero-figure figcaption {
+      padding: 0.7rem 0.95rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .badge-artist {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.14rem 0.45rem;
+      border-radius: 4px;
+      background: rgba(245, 166, 35, 0.14);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 166, 35, 0.35);
+      margin-right: 0.4rem;
+    }
+
+    .badge-data {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.14rem 0.45rem;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-right: 0.4rem;
+    }
+
+    /* Sections */
+    section {
+      padding-block: 2.25rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      letter-spacing: -0.015em;
+    }
+
+    .section-lead {
+      margin: 0 0 1.5rem;
+      color: var(--text-secondary);
+      max-width: 72ch;
+    }
+
+    /* Metric Cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .metric-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.15rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .metric-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-value.amber { color: var(--accent-amber); }
+    .metric-value.cyan { color: var(--accent-cyan); }
+    .metric-value.emerald { color: var(--accent-emerald); }
+
+    .metric-detail {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Responsive Verification & Corrections Table */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.92rem;
+    }
+
+    caption {
+      text-align: left;
+      padding: 0.9rem 1rem 0.65rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    tbody th, tbody td {
+      padding: 0.9rem 1rem;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    tbody tr:last-child th, tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--bg-surface);
+      font-weight: 600;
+      color: var(--text-primary);
+      min-width: 170px;
+    }
+
+    .status-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.14rem 0.48rem;
+      border-radius: 4px;
+      margin-bottom: 0.35rem;
+    }
+
+    .status-refined {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .status-corrected {
+      background: rgba(251, 113, 133, 0.15);
+      color: var(--accent-rose);
+      border: 1px solid rgba(251, 113, 133, 0.38);
+    }
+
+    .status-confirmed {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    @container (width < 700px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        margin: 0.75rem;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+      }
+
+      tbody th {
+        position: static;
+        background: var(--bg-elevated);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      table {
+        --col-2: "Prior Art (@chiefofautism, Dec 12 2026)";
+        --col-3: "Independent Verification & Correction";
+      }
+
+      td:nth-child(2)::before {
+        content: var(--col-2) ": ";
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 0.25rem;
+      }
+
+      td:nth-child(3)::before {
+        content: var(--col-3) ": ";
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+        margin-bottom: 0.25rem;
+      }
+    }
+
+    /* Galleries */
+    .figure-stack {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .figure-card {
+      margin: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .figure-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #04060c;
+      cursor: zoom-in;
+    }
+
+    .figure-meta {
+      padding: 1rem 1.15rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .figure-meta h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.06rem;
+    }
+
+    .figure-meta p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      max-width: 78ch;
+    }
+
+    .figure-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .render-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* Data & Reproducibility */
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .data-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.95rem 1.05rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .data-item-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .data-item code {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--accent-cyan);
+    }
+
+    .data-size {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .data-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Lightbox Dialog */
+    dialog#lightbox {
+      max-width: min(94vw, 1320px);
+      max-height: 92vh;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: #060911;
+      color: var(--text-primary);
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.75);
+    }
+
+    dialog#lightbox::backdrop {
+      background: rgba(3, 5, 10, 0.84);
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    .lightbox-header h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .lightbox-body {
+      padding: 0.75rem;
+      text-align: center;
+      overflow: auto;
+      max-height: calc(92vh - 7.5rem);
+    }
+
+    .lightbox-body img {
+      max-width: 100%;
+      max-height: calc(92vh - 10rem);
+      width: auto;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .lightbox-caption {
+      padding: 0.65rem 1rem 0.9rem;
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-block: 2rem 3rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top">GAIA DR4 <span>1227155036451758208</span></a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#metrics">Key Metrics</a></li>
+          <li><a href="#verification">Verification &amp; Corrections</a></li>
+          <li><a href="#science-figures">Science Figures</a></li>
+          <li><a href="#artist-renders">Artist Concepts</a></li>
+          <li><a href="#data">Data &amp; Reproducibility</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Independent Multi-Wavelength Verification &amp; Deep Characterization</div>
+          <h1 id="page-title">Gaia DR3/DR4 1227155036451758208</h1>
+          <p class="subtitle">
+            An old Thin-Disk K7–K8V star at 105.86 pc hosting an extreme warm debris disk
+            (<em>L</em><sub>IR</sub>/<em>L</em><sub>*</sub> = 1.7–2.3%, 24&times; excess at WISE W4)
+            with a 7.4-year color-correlated optical dimming &amp; recovery bowl.
+          </p>
+          <div class="coord-strip" aria-label="Catalog identifiers and coordinates">
+            <span class="pill">WISE J141635.61+135935.0</span>
+            <span class="pill">TIC 310417927</span>
+            <span class="pill">RA 214.14846° Dec +13.99301°</span>
+            <span class="pill">l = 3.71° b = +66.19°</span>
+            <span class="pill">G = 13.41 mag</span>
+          </div>
+          <div class="prior-art-banner" role="note" aria-label="Prior-art attribution">
+            <strong>Prior-Art Attribution:</strong> This repository provides an independent multi-wavelength verification,
+            artifact audit, and 6D kinematic characterization of the candidate first flagged by
+            <strong>@chiefofautism</strong> on December 12, 2026. All original discovery credit belongs to the prior-art thread;
+            where our independent archive reductions refine or correct specific measurements, those deltas are documented explicitly below.
+            <div class="prior-art-links">
+              <a href="https://x.com/chiefofautism/status/2131875326892429718" target="_blank" rel="noopener noreferrer">Post 1: Discovery Thread</a>
+              <a href="https://x.com/chiefofautism/status/2131876974645608630" target="_blank" rel="noopener noreferrer">Post 2: Follow-Up</a>
+              <a href="https://x.com/chiefofautism/status/2131878225835970961" target="_blank" rel="noopener noreferrer">Post 3: Summary</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <img
+            src="assets/render_hero.jpg"
+            alt="Artist concept render of a spotted orange K7-K8V dwarf star encircled by a clumpy warm rocky debris disk at 0.5 AU"
+            width="1344"
+            height="756"
+            fetchpriority="high"
+            data-lightbox-src="assets/render_hero.jpg"
+            data-lightbox-title="Artist Concept Render — Gaia DR4 1227155036451758208 System"
+            data-lightbox-caption="Artist's Concept Render — Grounded in Measured Parameters: K7–K8V host (Teff ~ 4050–4190 K, Prot ~ 4.95–5.62 d) surrounded by a warm (Td = 197 K) rocky debris belt at R ~ 0.54 AU causing transient circumstellar extinction."
+          >
+          <figcaption>
+            <span class="badge-artist">Artist's Concept Render</span>
+            Grounded in measured parameters: K7–K8V star (<em>T</em><sub>eff</sub> &approx; 4050–4190 K) with a 0.54 AU warm dust ring (<em>T</em><sub>d</sub> = 197 K). Click to enlarge.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="metrics" aria-labelledby="metrics-heading">
+      <h2 id="metrics-heading">Verified Physical &amp; Observational Parameters</h2>
+      <p class="section-lead">
+        Cross-calibrated across Gaia DR3/DR4, Palomar ZTF DR23, TESS Sector 50, AllWISE/NEOWISE-R, GALEX AIS, 2MASS, and DESI Legacy DR10.
+      </p>
+      <div class="metrics-grid">
+        <article class="metric-card">
+          <div class="metric-label">Gaia DR4 Distance</div>
+          <div class="metric-value cyan">105.86 pc</div>
+          <p class="metric-detail">345.3 ly (<em>&varpi;</em> = 9.446 &plusmn; 0.010 mas; RUWE = 0.981 single-star solution).</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">Fractional IR Luminosity</div>
+          <div class="metric-value amber">1.7–2.3%</div>
+          <p class="metric-detail"><em>L</em><sub>IR</sub>/<em>L</em><sub>*</sub> extreme excess: 24&times; photosphere at W4 (14&sigma;) and 3.0&times; at W3 (19&sigma;).</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">Dust Belt Properties</div>
+          <div class="metric-value amber">197 K &middot; 0.5 AU</div>
+          <p class="metric-detail">Blackbody fit <em>T</em><sub>d</sub> = 196.5 K at <em>R</em><sub>d</sub> = 0.54 AU (<em>&beta;</em> = 0); <em>R</em> = 0.81 AU for <em>&beta;</em> = 1.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">Same-Night Color Slope</div>
+          <div class="metric-value cyan">0.788 &plusmn; 0.011</div>
+          <p class="metric-detail">ODR <em>dr/dg</em> across 312 pairs (&Delta;<em>t</em> &le; 2 hr), Pearson <em>r</em> = +0.970; reddens when fainter.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">Rotation &amp; Flare</div>
+          <div class="metric-value">4.95–5.62 d</div>
+          <p class="metric-detail">TESS S50 PDCSAP <em>P</em> = 4.950 d (3.9 ppt) + BTJD 2671.64 flare (+15.4 ppt); Gaia DR4 5.622 d.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">Galactic Population</div>
+          <div class="metric-value emerald">Thin Disk 98.5%</div>
+          <p class="metric-detail">(<em>U, V, W</em>) = (+21.1, +1.1, &minus;8.8) km/s; non-YMG (&Delta;<em>v</em> &gt; 32 km/s vs &lt;150 Myr groups).</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="verification" aria-labelledby="verification-heading">
+      <h2 id="verification-heading">Prior-Art Verification &amp; Corrections</h2>
+      <p class="section-lead">
+        Side-by-side audit comparing the December 12, 2026 discovery thread by <strong>@chiefofautism</strong> against our independent archive reductions.
+      </p>
+      <div tabindex="0" role="region" aria-labelledby="comparison-caption" class="table-wrapper">
+        <table>
+          <caption id="comparison-caption">Verification ledger: @chiefofautism thread claims vs. independent multi-wavelength reductions</caption>
+          <thead>
+            <tr>
+              <th scope="col">Observational Domain</th>
+              <th scope="col">Prior Art (@chiefofautism, Dec 12 2026)</th>
+              <th scope="col">Independent Verification &amp; Correction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">ZTF Optical Variability &amp; Color Slope</th>
+              <td>Reported large optical scatter in ZTF (citing <code>std_r = 0.111 mag</code>) and suggested achromatic / gray dimming across bands.</td>
+              <td>
+                <span class="status-tag status-corrected">Corrected</span><br>
+                The <code>std_r = 0.111 mag</code> figure (<code>skew = +5.88</code>) is inflated by a <strong>single corrupted exposure at MJD 59302.42</strong> (<code>zr = 15.172 mag</code>, <code>chi = 10.94</code>, <code>sharp = 0.88</code>). PSF-cleaning (<code>chi &lt; 3, |sharp| &lt; 0.3</code>, <code>N = 753</code>) drops scatter to <code>std_r = 0.089 mag</code> (<code>skew = +0.019</code>). Across <code>N = 312</code> same-night pairs (&Delta;<em>t</em> &le; 2 hr), variations are tightly correlated (<code>r = +0.970</code>) with <strong>ODR <code>dr/dg = 0.788 &plusmn; 0.011</code></strong> (<code>d(g-r)/dg = +0.212</code>): the star <strong>reddens as it dims</strong>, consistent with large/gray-tilted circumstellar grains (shallower than ISM <em>R</em><sub>V</sub> = 3.1 slope <code>0.69</code>, not achromatic <code>1.00</code>). Confirmed the 2019–2021 dimming bowl (+0.19 to +0.24 mag) and 2024+ recovery.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Gaia DR4 Variability &amp; Chromosphere</th>
+              <td>Identified the Gaia DR3 source, high Galactic latitude, and optical/IR anomaly.</td>
+              <td>
+                <span class="status-tag status-refined">Confirmed + Extended (DR4)</span><br>
+                Gaia DR4 refines parallax to <code>9.446 &plusmn; 0.010 mas</code> (<code>d = 105.86 &plusmn; 0.11 pc</code>, <code>RUWE = 0.981</code>) and flags the star <code>VARIABLE</code> (<code>score = 0.99998</code>, <code>prob_solarlike = 0.620</code>) with <code>P = 5.622 d</code> (<code>f = 0.17786 d⁻¹</code>). Gaia XP/RVS diagnostics show weak chromospheric emission: <code>H&alpha; EW = &minus;0.211 &plusmn; 0.100 nm</code> and Ca II IRT <code>activityindex = 0.0175 &plusmn; 0.0020</code>.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">TESS Sector 50 Photometry</th>
+              <td>Noted TESS coverage (<code>TIC 310417927</code>).</td>
+              <td>
+                <span class="status-tag status-refined">New Reduction</span><br>
+                Direct reduction of 26.2 d of 10-min FFI data (BTJD 2665.3–2691.5) recovers a <strong><code>P = 4.950 d</code></strong> rotational modulation in <code>TESS-SPOC PDCSAP</code> (<code>3.9 ppt</code> p2p, <code>FAP &lt; 0.02</code>). <code>QLP KSPSAP</code> detects an intrinsic 2-cadence flare at <strong><code>BTJD 2671.64</code> (+15.4 ppt, 5.7&sigma;)</strong> and <code>2671.66</code> (+14.1 ppt, 5.2&sigma;), completely absent in the 44&Prime; neighbor control <code>TIC 310417929</code>.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">3D Kinematics &amp; Age / Youth</th>
+              <td>Raised the key question of whether the debris disk points to youth or a collision event at high Galactic latitude.</td>
+              <td>
+                <span class="status-tag status-confirmed">Resolved (Old Thin Disk)</span><br>
+                Gaia DR4 6D kinematics (<code>RV = +0.49 &plusmn; 0.78 km/s</code>) yield heliocentric <code>(U, V, W) = (+21.06, +1.10, &minus;8.77) km/s</code> (LSR <code>+32.16, +13.34, &minus;1.52 km/s</code>). Bensby+14 ellipsoids assign <strong>98.5% Thin Disk</strong> (<code>TD/D = 0.0146</code>), strongly rejecting all canonical &lt;150 Myr Young Moving Groups (<code>&Delta;v &gt; 32 km/s</code>, <code>&chi;&sup2; &gt; 139</code>). Closest match is ~414 Myr Ursa Major at <code>&Delta;v = 6.31 km/s</code>.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">UV / X-Ray Activity Diagnostics</th>
+              <td>Not yet checked in initial thread.</td>
+              <td>
+                <span class="status-tag status-refined">New Multi-Wavelength Check</span><br>
+                <code>GALEX AIS</code> detects <code>NUV = 21.90 &plusmn; 0.42 mag</code> (<code>6.31 &plusmn; 2.47 &mu;Jy</code>), giving <strong><code>NUV &minus; J = +10.84</code></strong>—consistent with a quiescent field K dwarf rather than a UV-bright &lt;100 Myr star (<code>NUV &minus; J ~ 6.5–9.0</code>). ROSAT RASS non-detection bounds <code>log(L_X / L_bol) &lt; &minus;3.0</code>.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Mid-IR SED &amp; Contamination Audit</th>
+              <td>Identified the strong WISE W3/W4 excess.</td>
+              <td>
+                <span class="status-tag status-confirmed">Confirmed (&lt;3% Blend)</span><br>
+                Empirical K7V–K8V (4050–4120 K) SED modeling confirms <strong>3.0&times; excess at W3 (19&sigma;)</strong> and <strong>24&times; at W4 (14&sigma;)</strong> (<code>L_IR / L_* = 1.7–2.3%</code>, <code>T_dust = 197 K</code>, <code>R_dust = 0.54 AU</code>). Legacy DR10 Tractor resolves a clean <code>PSF</code> source at <code>0.068&Prime;</code> with <strong>&lt;3%</strong> neighbor W3 flux within 12&Prime; and zero SIMBAD QSO/galaxy blends within 108&Prime;.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="science-figures" aria-labelledby="science-heading">
+      <h2 id="science-heading">Real Telescope Data &amp; Publication Figures</h2>
+      <p class="section-lead">
+        All plots below are generated directly from public archive catalogs and FITS products (no synthetic smoothing or extrapolation). Click any figure to inspect in full resolution.
+      </p>
+      <div class="figure-stack">
+        <figure class="figure-card">
+          <img
+            src="assets/gaia_1227155036451758208_dashboard.png"
+            alt="Four-panel scientific dashboard: A. 7.4-year ZTF zg/zr/zi secular dimming and recovery; B. Same-night dr/dg ODR slope 0.788; C. Multi-wavelength SED with 197 K dust blackbody; D. 3D Galactic UVW kinematics vs young moving groups"
+            width="3850"
+            height="2800"
+            loading="lazy"
+            data-lightbox-src="assets/gaia_1227155036451758208_dashboard.png"
+            data-lightbox-title="Figure 1 — Multi-Wavelength Characterization Dashboard"
+            data-lightbox-caption="Panel A: 7.4-year Palomar ZTF DR23 secular dimming bowl (2019–2021) and 2024+ recovery. Panel B: Same-night (dt <= 2 hr, N=312) ODR color slope dr/dg = 0.788 +/- 0.011 (r = +0.970). Panel C: Empirical SED showing 3.0x W3 and 24x W4 excess from a 197 K dust belt (L_IR/L* ~ 2.0%). Panel D: 3D Galactic (U, V, W) velocity showing 98.5% Thin Disk membership and >32 km/s separation from canonical <150 Myr YMGs."
+          >
+          <div class="figure-meta">
+            <div>
+              <h3><span class="badge-data">Science Figure</span> Figure 1: Multi-Wavelength Verification Dashboard</h3>
+              <p>
+                7.4-year Palomar ZTF dimming bowl &amp; recovery (A), same-night <code>dr/dg = 0.788 &plusmn; 0.011</code> color slope (B), optical-to-W4 SED with 197 K dust blackbody (C), and 3D Galactic <em>UVW</em> kinematics against &lt;150 Myr YMGs (D).
+              </p>
+            </div>
+            <div class="figure-actions">
+              <button type="button" class="btn" data-open-img="assets/gaia_1227155036451758208_dashboard.png" data-open-title="Figure 1 — Multi-Wavelength Characterization Dashboard" data-open-caption="4-panel verification dashboard (ZTF light curve, ODR color slope, SED, 3D UVW kinematics).">Zoom</button>
+              <a class="btn" href="assets/gaia_1227155036451758208_dashboard.png" target="_blank" rel="noopener noreferrer">Full-Res PNG</a>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="figure-card">
+          <img
+            src="assets/gaia_1227155036451758208_sky_cutouts.png"
+            alt="Six-panel multi-wavelength sky cutouts from Legacy DR10 grz, WISE W1, W2, W3, W4, and TESS Sector 50 Target Pixel File"
+            width="4650"
+            height="1037"
+            loading="lazy"
+            data-lightbox-src="assets/gaia_1227155036451758208_sky_cutouts.png"
+            data-lightbox-title="Figure 2 — Multi-Wavelength Sky Cutouts (Legacy DR10, WISE W1–W4, TESS S50 TPF)"
+            data-lightbox-caption="60x60 arcsec Legacy DR10 grz color cutout confirming an isolated PSF source with zero background galaxy blend, paired with WISE W1–W4 (showing brightening from 1.2x photosphere at W1 to 24x at W4) and the 231x231 arcsec TESS S50 TPF aperture (CROWDSAP = 0.892) marking neighbor TIC 310417929 at 44 arcsec."
+          >
+          <div class="figure-meta">
+            <div>
+              <h3><span class="badge-data">Real Sky Imaging</span> Figure 2: Multi-Wavelength Sky Cutouts</h3>
+              <p>
+                DECaLS Legacy DR10 <code>g,r,z</code> (60&Prime;&times;60&Prime;) confirms an isolated point source, while WISE W1–W4 tracks the rising mid-IR dust excess (3.0&times; at W3, 24&times; at W4) and the TESS S50 TPF shows the 8-pixel aperture (<code>CROWDSAP = 0.892</code>).
+              </p>
+            </div>
+            <div class="figure-actions">
+              <button type="button" class="btn" data-open-img="assets/gaia_1227155036451758208_sky_cutouts.png" data-open-title="Figure 2 — Multi-Wavelength Sky Cutouts" data-open-caption="Legacy DR10, WISE W1–W4, and TESS S50 Target Pixel File cutouts.">Zoom</button>
+              <a class="btn" href="assets/gaia_1227155036451758208_sky_cutouts.png" target="_blank" rel="noopener noreferrer">Full-Res PNG</a>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="figure-card">
+          <img
+            src="assets/gaia_1227155036451758208_tess.png"
+            alt="Three-panel TESS Sector 50 photometry figure showing full 26.2-day light curve, phase-folded 4.950-day rotation signal, and BTJD 2671.64 flare validation vs 44 arcsec neighbor control"
+            width="3650"
+            height="2300"
+            loading="lazy"
+            data-lightbox-src="assets/gaia_1227155036451758208_tess.png"
+            data-lightbox-title="Figure 3 — TESS Sector 50 Photometry & Flare Validation"
+            data-lightbox-caption="Panel A: 26.2-day 10-min FFI light curves (TESS-SPOC PDCSAP + QLP KSPSAP). Panel B: Phase-folded PDCSAP rotation period P = 4.950 d (3.9 ppt p2p, FAP < 0.02). Panel C: Two-cadence flare at BTJD 2671.64 (+15.4 ppt, 5.7 sigma) and 2671.66 (+14.1 ppt, 5.2 sigma) vs flat 44 arcsec neighbor control TIC 310417929."
+          >
+          <div class="figure-meta">
+            <div>
+              <h3><span class="badge-data">TESS Photometry</span> Figure 3: TESS Sector 50 Rotation &amp; Intrinsic Flare</h3>
+              <p>
+                Full 26.2-day Sector 50 light curve (A), phase-folded <code>P = 4.950 d</code> spotted-star signal (B), and 2-cadence flare at <code>BTJD 2671.64</code> (+15.4 ppt, 5.7&sigma;) validated against the 44&Prime; neighbor control <code>TIC 310417929</code> (C).
+              </p>
+            </div>
+            <div class="figure-actions">
+              <button type="button" class="btn" data-open-img="assets/gaia_1227155036451758208_tess.png" data-open-title="Figure 3 — TESS Sector 50 Photometry & Flare Validation" data-open-caption="TESS S50 light curve, 4.950 d phase-fold, and BTJD 2671.64 flare vs neighbor control.">Zoom</button>
+              <a class="btn" href="assets/gaia_1227155036451758208_tess.png" target="_blank" rel="noopener noreferrer">Full-Res PNG</a>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="artist-renders" aria-labelledby="artist-heading">
+      <h2 id="artist-heading">Artist Concept Visualizations</h2>
+      <p class="section-lead">
+        <strong>Notice:</strong> Every image in this section is an <strong>Artist's Concept Render — Grounded in Measured Parameters</strong>, illustrating the physical geometry inferred from the SED, ZTF reddening slope, and TESS spot/flare activity. These are not direct resolved images.
+      </p>
+      <div class="render-grid">
+        <figure class="figure-card">
+          <img
+            src="assets/render_optical_vs_ir.jpg"
+            alt="Split-screen artist concept comparing optical view of a dimmed orange K-dwarf behind dusty rocky debris against mid-infrared thermal glow of the 197 K dust ring"
+            width="1344"
+            height="756"
+            loading="lazy"
+            data-lightbox-src="assets/render_optical_vs_ir.jpg"
+            data-lightbox-title="Artist Concept: Optical Extinction vs. Mid-IR Thermal Glow"
+            data-lightbox-caption="Artist's Concept Render — Grounded in Measured Parameters: Left shows optical reddening/extinction by rocky debris clumps (ZTF dr/dg = 0.788); right shows 197 K thermal emission dominating at 12–22 um (24x photosphere at WISE W4)."
+          >
+          <div class="figure-meta">
+            <div>
+              <h3><span class="badge-artist">Artist's Concept Render</span> Optical vs. Mid-IR (W4)</h3>
+              <p>Grounded in measured parameters: optical dust extinction (left) vs. 197 K mid-IR thermal glow at 22 &mu;m (right).</p>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="figure-card">
+          <img
+            src="assets/render_scale_comparison.jpg"
+            alt="Top-down orbital scale comparison between the inner Solar System (Mercury, Venus, Earth) and Gaia 1227155036451758208's warm debris belt centered around 0.5 AU"
+            width="1344"
+            height="756"
+            loading="lazy"
+            data-lightbox-src="assets/render_scale_comparison.jpg"
+            data-lightbox-title="Artist Concept: Orbital Scale vs. Inner Solar System"
+            data-lightbox-caption="Artist's Concept Render — Grounded in Measured Parameters: Inner Solar System (left: Mercury 0.39 AU, Venus 0.72 AU, Earth 1.0 AU) compared to the ~0.54 AU (197 K) debris belt around the ~0.07 L_sun K7–K8V host (right)."
+          >
+          <div class="figure-meta">
+            <div>
+              <h3><span class="badge-artist">Artist's Concept Render</span> Orbital Scale Comparison</h3>
+              <p>Grounded in measured parameters: inner Solar System vs. the ~0.54 AU debris belt around a 0.07 <em>L</em><sub>&#9737;</sub> K7–K8V star.</p>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="figure-card">
+          <img
+            src="assets/render_timelapse.jpg"
+            alt="Three-panel artist concept time-lapse showing ingress, deep 2019-2021 dust occultation, and 2024+ clearing recovery matching the 7.4-year ZTF light curve"
+            width="1344"
+            height="756"
+            loading="lazy"
+            data-lightbox-src="assets/render_timelapse.jpg"
+            data-lightbox-title="Artist Concept: 2018–2025 Secular Dimming & Recovery Sequence"
+            data-lightbox-caption="Artist's Concept Render — Grounded in Measured Parameters: Illustrative three-epoch sequence representing 2018 ingress, the 2019–2021 +0.19 to +0.24 mag reddened dimming bowl, and the 2024+ clearing recovery observed in Palomar ZTF."
+          >
+          <div class="figure-meta">
+            <div>
+              <h3><span class="badge-artist">Artist's Concept Render</span> 2018–2025 Dimming Sequence</h3>
+              <p>Grounded in measured parameters: schematic three-epoch transit of a dust-rich debris cloud across the line of sight.</p>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="data" aria-labelledby="data-heading">
+      <h2 id="data-heading">Downloadable Data &amp; Reproducibility</h2>
+      <p class="section-lead">
+        All verified catalog extracts, ZTF light-curve CSVs, SED fit results, and analysis summaries are bundled locally under <code>data/</code> for full reproducibility.
+      </p>
+      <div class="data-grid">
+        <div class="data-item">
+          <div class="data-item-head">
+            <a href="data/m1_report.txt"><code>m1_report.txt</code></a>
+            <span class="data-size">8.1 KB</span>
+          </div>
+          <p class="data-desc">ZTF DR23 <code>zg/zr/zi</code> summary statistics, annual medians, and same-night 1 hr / 2 hr ODR color-slope fits.</p>
+        </div>
+        <div class="data-item">
+          <div class="data-item-head">
+            <a href="data/m1_finish_v2.txt"><code>m1_finish_v2.txt</code></a>
+            <span class="data-size">6.6 KB</span>
+          </div>
+          <p class="data-desc">PSF-cleaned ZTF check, alias-aware GLS periodograms, Gaia DR3/DR4 3D <em>UVW</em> kinematics, and YMG/Bensby tests.</p>
+        </div>
+        <div class="data-item">
+          <div class="data-item-head">
+            <a href="data/ztf_g.csv"><code>ztf_g.csv</code></a>
+            <span class="data-size">150 KB</span>
+          </div>
+          <p class="data-desc">Raw Palomar ZTF DR23 <code>zg</code> light curve (602 epochs; 551 clean with <code>catflags = 0</code>).</p>
+        </div>
+        <div class="data-item">
+          <div class="data-item-head">
+            <a href="data/ztf_r.csv"><code>ztf_r.csv</code></a>
+            <span class="data-size">207 KB</span>
+          </div>
+          <p class="data-desc">Raw Palomar ZTF DR23 <code>zr</code> light curve (838 epochs; includes the MJD 59302.42 outlier for auditability).</p>
+        </div>
+        <div class="data-item">
+          <div class="data-item-head">
+            <a href="data/ztf_i.csv"><code>ztf_i.csv</code></a>
+            <span class="data-size">44 KB</span>
+          </div>
+          <p class="data-desc">Raw Palomar ZTF DR23 <code>zi</code> light curve (177 epochs; 160 clean with <code>catflags = 0</code>).</p>
+        </div>
+        <div class="data-item">
+          <div class="data-item-head">
+            <a href="data/gaia_dr4_source.csv"><code>gaia_dr4_source.csv</code></a>
+            <span class="data-size">3.3 KB</span>
+          </div>
+          <p class="data-desc">Official Gaia DR4 <code>gaia_source</code> archive row for source ID <code>1227155036451758208</code>.</p>
+        </div>
+        <div class="data-item">
+          <div class="data-item-head">
+            <a href="data/gaia_hits.json"><code>gaia_hits.json</code></a>
+            <span class="data-size">73 KB</span>
+          </div>
+          <p class="data-desc">Gaia DR4 auxiliary tables (<code>ap_xp</code>, <code>ap_emission</code>, <code>vari_classifier_result</code>, <code>vari_classifier_feature</code>, cone search).</p>
+        </div>
+        <div class="data-item">
+          <div class="data-item-head">
+            <a href="data/tess_analysis_summary.json"><code>tess_analysis_summary.json</code></a>
+            <span class="data-size">6.3 KB</span>
+          </div>
+          <p class="data-desc">TESS Sector 50 PDCSAP, SAP, QLP KSPSAP, TARS, and 44&Prime; neighbor control (<code>TIC 310417929</code>) GLS &amp; flare metrics.</p>
+        </div>
+        <div class="data-item">
+          <div class="data-item-head">
+            <a href="data/simbad_5arcmin.json"><code>simbad_5arcmin.json</code></a>
+            <span class="data-size">1.9 KB</span>
+          </div>
+          <p class="data-desc">SIMBAD 5-arcmin cone query confirming nearest cataloged QSO/galaxy is &ge;108&Prime; away.</p>
+        </div>
+        <div class="data-item">
+          <div class="data-item-head">
+            <a href="data/sed_fit_v2.json"><code>sed_fit_v2.json</code></a>
+            <span class="data-size">32 KB</span>
+          </div>
+          <p class="data-desc">Blackbody and empirical K6V–K8V main-sequence photosphere + dust SED decompositions across <em>A</em><sub>V</sub> and <em>&beta;</em>.</p>
+        </div>
+        <div class="data-item">
+          <div class="data-item-head">
+            <a href="data/ls_dr10_tractor_30arcsec.json"><code>ls_dr10_tractor_30arcsec.json</code></a>
+            <span class="data-size">36 KB</span>
+          </div>
+          <p class="data-desc">DESI Legacy Survey DR10 Tractor catalog within 30&Prime; (29 sources), verifying &lt;3% mid-IR neighbor contamination.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>
+      Independent verification page for <strong>Gaia DR3/DR4 1227155036451758208</strong>.
+      Original discovery &amp; prior art credited to <a href="https://x.com/chiefofautism/status/2131875326892429718" target="_blank" rel="noopener noreferrer">@chiefofautism</a> (Dec 12, 2026).
+      All science figures &amp; archive reductions are self-contained under <code>assets/</code> and <code>data/</code>.
+    </p>
+  </footer>
+
+  <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-header">
+      <h2 id="lightbox-title">Figure Preview</h2>
+      <form method="dialog">
+        <button type="submit" class="btn">Close</button>
+      </form>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </dialog>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(src, alt, title, caption) {
+      lbImg.src = src;
+      lbImg.alt = alt || title || 'Figure preview';
+      lbTitle.textContent = title || 'Figure Preview';
+      lbCaption.textContent = caption || '';
+      lightbox.showModal();
+    }
+
+    document.querySelectorAll('img[data-lightbox-src]').forEach((img) => {
+      img.addEventListener('click', () => {
+        openLightbox(
+          img.dataset.lightboxSrc,
+          img.alt,
+          img.dataset.lightboxTitle,
+          img.dataset.lightboxCaption
+        );
+      });
+    });
+
+    document.querySelectorAll('button[data-open-img]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openLightbox(
+          btn.dataset.openImg,
+          btn.dataset.openTitle,
+          btn.dataset.openTitle,
+          btn.dataset.openCaption
+        );
+      });
+    });
+
+    // Mandatory fallback for browsers without native <dialog closedby="any"> support (e.g. Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      lightbox.addEventListener('click', (event) => {
+        if (event.target !== lightbox) return;
+        const rect = lightbox.getBoundingClientRect();
+        const isDialogContent = (
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        );
+        if (isDialogContent) return;
+        lightbox.close();
+      });
+    }
+  </script>
+</body>
+</html>
