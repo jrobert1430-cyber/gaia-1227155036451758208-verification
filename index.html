@@ -492,11 +492,15 @@
       overflow: hidden;
     }
 
-    .figure-card img {
+    .figure-card img,
+    .figure-card video {
       display: block;
       width: 100%;
       height: auto;
       background: #04060c;
+    }
+
+    .figure-card img {
       cursor: zoom-in;
     }
 
@@ -667,6 +671,7 @@
       <a class="brand" href="#top">GAIA DR4 <span>1227155036451758208</span></a>
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
+          <li><a href="#timelapse-video">3D Time-Lapse</a></li>
           <li><a href="#metrics">Key Metrics</a></li>
           <li><a href="#verification">Verification &amp; Corrections</a></li>
           <li><a href="#science-figures">Science Figures</a></li>
@@ -725,6 +730,30 @@
           </figcaption>
         </figure>
       </div>
+    </section>
+
+    <section id="timelapse-video" aria-labelledby="timelapse-heading">
+      <h2 id="timelapse-heading">3D Orbital Time-Lapse Video (2018–2025 &amp; Optical &rarr; 22 &mu;m Wipe)</h2>
+      <p class="section-lead">
+        Synchronized 3D dynamical simulation of the 4100 K K7–K8V star, tilted 0.54 AU rocky debris belt, 2019–2021 dust-clump occultation, and final 22 &mu;m WISE W4 thermal-excess reveal, locked to the real Palomar ZTF <code>zg/zr</code> light curve.
+      </p>
+      <figure class="figure-card">
+        <video controls autoplay loop muted playsinline preload="metadata" poster="assets/render_hero.jpg" width="1280" height="720">
+          <source src="assets/gaia_1227155036451758208_timelapse.mp4" type="video/mp4">
+          Your browser does not support HTML5 video. <a href="assets/gaia_1227155036451758208_timelapse.mp4">Download the MP4 directly</a>.
+        </video>
+        <div class="figure-meta">
+          <div>
+            <h3><span class="badge-artist">3D Simulation + Real ZTF</span> 2018–2025 Occultation &amp; 22 &mu;m Mid-IR Reveal</h3>
+            <p>
+              1280&times;720 H.264 (30 fps, 12 s, 2.41 MB). Shows the 2019–2021 reddened dimming bowl (<code>dr/dg = 0.788</code>), 2024+ clearing recovery, and the 24&times; WISE W4 (197 K) mid-infrared thermal blaze.
+            </p>
+          </div>
+          <div class="figure-actions">
+            <a class="btn" href="assets/gaia_1227155036451758208_timelapse.mp4" download="gaia_1227155036451758208_timelapse.mp4">Download X-Ready MP4</a>
+          </div>
+        </div>
+      </figure>
     </section>
 
     <section id="metrics" aria-labelledby="metrics-heading">
